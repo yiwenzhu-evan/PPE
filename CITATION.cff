@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Improving Reward Models with Proximal Policy Exploration for Preference-Based Reinforcement Learning"
+type: software
+authors:
+  - family-names: Zhu
+    given-names: Yiwen
+  - family-names: Liu
+    given-names: Jinyi
+  - family-names: Gu
+    given-names: Pengjie
+  - family-names: Yuan
+    given-names: Yifu
+  - family-names: Ge
+    given-names: Zhenxing
+  - family-names: Wei
+    given-names: Wenya
+  - family-names: Fang
+    given-names: Zhou
+  - family-names: Hu
+    given-names: Yujing
+  - family-names: An
+    given-names: Bo
+preferred-citation:
+  type: conference-paper
+  title: "Improving Reward Models with Proximal Policy Exploration for Preference-Based Reinforcement Learning"
+  authors:
+    - family-names: Zhu
+      given-names: Yiwen
+    - family-names: Liu
+      given-names: Jinyi
+    - family-names: Gu
+      given-names: Pengjie
+    - family-names: Yuan
+      given-names: Yifu
+    - family-names: Ge
+      given-names: Zhenxing
+    - family-names: Wei
+      given-names: Wenya
+    - family-names: Fang
+      given-names: Zhou
+    - family-names: Hu
+      given-names: Yujing
+    - family-names: An
+      given-names: Bo
+  conference:
+    name: "The Thirty-ninth Annual Conference on Neural Information Processing Systems"
+  year: 2025

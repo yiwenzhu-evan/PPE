@@ -1,0 +1,47 @@
+.idea/
+.vscode/
+*.swp
+*.swo
+*.log
+*.out
+*.tmp
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+.tox/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Conda / virtualenv
+.env
+.venv
+venv/
+env/
+
+# Hydra outputs
+outputs/
+multirun/
+
+# Experiment outputs
+exp_*/
+data/
+
+# TensorBoard / logs
+runs/
+tb/
+
+# Local MuJoCo caches
+*.mjb
+*.mjl
+
+# Local forks (not tracked by default)
+custom_dmcontrol/
+custom_dmc2gym/

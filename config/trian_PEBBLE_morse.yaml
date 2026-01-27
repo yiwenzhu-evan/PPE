@@ -1,0 +1,75 @@
+defaults:
+    - agent: sac
+    
+# this needs to be specified manually
+experiment: PEBBLE_morse
+
+# reward learning
+segment: 50
+activation: tanh
+num_seed_steps: 1000
+num_unsup_steps: 1000
+num_interact: 1000 #5000
+reward_lr: 0.0003
+reward_batch: 128
+reward_update: 200
+feed_type: 8
+reset_update: 100
+topK: 5
+ensemble_size: 3
+max_feedback: 1400
+large_batch: 10
+label_margin: 0.0
+teacher_beta: -1
+teacher_gamma: 1
+teacher_eps_mistake: 0
+teacher_eps_skip: 0
+teacher_eps_equal: 0
+
+# scheduling
+reward_schedule: 0
+
+num_train_steps: 1e6
+replay_buffer_capacity: ${num_train_steps}
+
+# evaluation config
+eval_frequency: 10000
+num_eval_episodes: 10
+device: cuda
+
+# logger
+log_frequency: 10000
+log_save_tb: true
+
+# video recorder
+save_video: false
+
+save_data: false
+
+# setups
+seed: 1
+
+dis_threshold: 0.02
+
+# Environment
+env: metaworld_hammer-v2 #dog_stand
+gradient_update: 1
+
+
+#QPA parameter
+data_aug_ratio: 20
+max_reward_buffer_size: 10
+explore: false
+her_ratio: 0.5
+
+#explore
+kl_threshold: 0.01 #1.0
+discrimiator_sensitivity: 1.0 #0.4 #0.01
+k_lambda: 5.0
+mdq_rate: 0.5 #0.8 ood
+morse_expand_num: 1
+# hydra configuration
+hydra:
+    name: ${env}
+    run:
+         dir: ./exp_${experiment}/${env}/H${diag_gaussian_actor.params.hidden_dim}_L${diag_gaussian_actor.params.hidden_depth}_lr${agent.params.actor_lr}/teacher_b${teacher_beta}_g${teacher_gamma}_m${teacher_eps_mistake}_s${teacher_eps_skip}_e${teacher_eps_equal}/label_smooth_${label_margin}/schedule_${reward_schedule}/k_lambda_${k_lambda}/kl_${kl_threshold}/discrimiator_sensitivity_${discrimiator_sensitivity}/mdq${mdq_rate}/expand_num${morse_expand_num}/${experiment}_init${num_seed_steps}_unsup${num_unsup_steps}_inter${num_interact}_maxfeed${max_feedback}_seg${segment}_act${activation}_Rlr${reward_lr}_Rbatch${reward_batch}_Rupdate${reward_update}_en${ensemble_size}_sample${feed_type}_large_batch${large_batch}_mdq${mdq_rate}_expand_num${morse_expand_num}_seed${seed}
