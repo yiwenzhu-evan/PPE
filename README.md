@@ -18,7 +18,7 @@ This paper studies how preference buffer coverage affects reward model reliabili
 - `train_PEBBLE.py`: PEBBLE baseline.
 - `train_PEBBLE_semi_dataaug.py`: SURF baseline (semi-supervised reward learning).
 - `train_QPA.py`: QPA baseline.
-- `train_QPA_RUNE.py`: RUNE baseline (disagreement-driven exploration).
+- `train_QPA_RUNE.py`: QPA+RUNE baseline (Appendix Table 4; Table 1 RUNE uses the official RUNE implementation).
 - `train_PEBBLE_explorestd_morse.py`: PPE on the PEBBLE backbone.
 - `train_QPA_explorestd_morse.py`: PPE on the QPA backbone (main results).
 - `config/`: Hydra configs for paper settings.
@@ -57,11 +57,11 @@ python train_PEBBLE_semi_dataaug.py env=walker_walk seed=1
 # QPA
 python train_QPA.py env=walker_walk seed=1
 
-# RUNE (use disagreement-driven exploration agent)
-python train_QPA_RUNE.py env=walker_walk seed=1 agent=sac_qpa_diruncertain
+# QPA+RUNE (Appendix Table 4)
+python train_QPA_RUNE.py env=walker_walk seed=1
 
-# PPE (QPA backbone, set MDQ + OOD sampling)
-python train_QPA_explorestd_morse.py env=walker_walk seed=1 feed_type=8 mdq_rate=0.5
+# PPE (QPA backbone, MDQ + proximal-policy exploration)
+python train_QPA_explorestd_morse.py env=walker_walk seed=1 feed_type=8 mdq_rate=0.5 discrimiator_sensitivity=1.0
 ```
 
 ## MetaWorld example
@@ -79,14 +79,14 @@ The scripts use fixed Hydra config files (note the `trian_*.yaml` filenames):
 - `train_PEBBLE_explorestd_morse.py` -> `config/trian_PEBBLE_morse.yaml`
 - `train_PEBBLE_semi_dataaug.py` -> `config/train_PEBBLE_semi_dataaug.yaml`
 - `train_QPA.py` -> `config/trian_QPA.yaml`
-- `train_QPA_RUNE.py` -> `config/trian_QPA.yaml` (set `agent=sac_qpa_diruncertain`)
+- `train_QPA_RUNE.py` -> `config/trian_QPA.yaml` (uses default `agent=sac_qpa`)
 - `train_QPA_explorestd_morse.py` -> `config/trian_QPA_explore_morse.yaml`
-- `train_QPA_RUNE.py` can use `agent=sac_qpa_diruncertain` via command-line.
 
 ## Notes
 - Each script uses the default Hydra config referenced in the file header.
 - You can override any hyperparameter via command-line, e.g. `reward_update=200`.
 - Logs are written under `exp_*` directories defined in the configs.
+- Task-specific feedback budgets and training steps (`max_feedback`, `num_interact`, `num_train_steps`) follow Appendix Table 10 of the paper.
 
 ## Citation
 If you use this code, please cite:
