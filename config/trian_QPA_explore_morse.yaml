@@ -13,7 +13,7 @@ num_interact: 1000 #20000 #5000
 reward_lr: 0.0003
 reward_batch: 10
 reward_update: 2000
-feed_type: 0
+feed_type: 8
 reset_update: 100
 topK: 5
 ensemble_size: 3
@@ -63,7 +63,7 @@ her_ratio: 0.5
 
 #explore
 kl_threshold: 0.01 #1.0
-discrimiator_sensitivity: 0.0 #0.4 #0.01
+discrimiator_sensitivity: 1.0 #0.4 #0.01
 k_lambda: 5.0
 mdq_rate: 0.5 #0.8 ood
 morse_expand_num: 1
